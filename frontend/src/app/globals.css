@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f9f8;
+  --foreground: #0f2420;
+  --card: #ffffff;
+  --muted: #5d6b67;
+  --primary: #156f5b;
+  --primary-soft: #dff4ee;
+  --ring: #8ac8b8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-space-grotesk);
+}
+
+body {
+  background:
+    radial-gradient(circle at 10% 0%, #d9f4ec 0%, rgba(217, 244, 236, 0) 36%),
+    radial-gradient(circle at 90% 100%, #d9e9ff 0%, rgba(217, 233, 255, 0) 35%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise-in {
+  animation: rise-in 480ms ease-out both;
+}
