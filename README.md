@@ -105,12 +105,62 @@ Response:
 }
 ```
 
-## Deployment Notes
+## Live Deployment
 
-- Frontend: deploy to Vercel
-- Backend: deploy to Render/Railway/Cloud Run
-- Set environment variables in hosting dashboards
-- Update `NEXT_PUBLIC_API_BASE_URL` to deployed backend URL
+- Frontend: https://groweasy-8y4ofkjg5-rishabh2503s-projects.vercel.app/
+- Backend: https://groweasy-csv-iyq9.vercel.app/
+
+## Deployment Notes (Two Vercel Projects)
+
+This project is deployed as two separate Vercel projects:
+
+- `frontend` (Next.js)
+- `backend` (Express API)
+
+### Frontend Environment Variables (Vercel)
+
+Set in frontend project settings:
+
+- `NEXT_PUBLIC_API_BASE_URL=https://groweasy-csv-iyq9.vercel.app`
+
+### Backend Environment Variables (Vercel)
+
+Set in backend project settings:
+
+- `CORS_ORIGIN=https://groweasy-8y4ofkjg5-rishabh2503s-projects.vercel.app`
+- `OPENAI_API_KEY=...`
+- `OPENAI_MODEL=gpt-4.1-mini`
+
+Optional fallback providers:
+
+- `ENABLE_GEMINI_FALLBACK=true`
+- `GEMINI_API_KEY=...`
+- `GEMINI_MODEL=gemini-flash-latest`
+- `ENABLE_HF_FALLBACK=true`
+- `HF_API_KEY=...`
+- `HF_MODEL=mistralai/Mistral-7B-Instruct-v0.3`
+
+Notes:
+
+- Do not set `PORT` on Vercel.
+- Keep `CORS_ORIGIN` without trailing slash.
+- If frontend env variables are changed, trigger a frontend redeploy.
+
+## UI Screenshots
+
+Add screenshots under `docs/images/` and reference them here.
+
+Suggested files:
+
+- `docs/images/home-upload-preview.png`
+- `docs/images/import-result.png`
+
+Example markdown:
+
+```md
+![Upload and preview](docs/images/home-upload-preview.png)
+![Import result](docs/images/import-result.png)
+```
 
 ## Submission Checklist
 
